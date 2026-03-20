@@ -1,0 +1,36 @@
+{
+  "id": "workspace-hub",
+  "title": "Workspace Hub",
+  "kind": "dashboard",
+  "group": "core",
+  "serviceType": "local-node",
+  "ports": [
+    3021,
+    3022
+  ],
+  "urls": [
+    "http://127.0.0.1:3021"
+  ],
+  "start": {
+    "default": "npm run dev"
+  },
+  "dependsOn": [
+    "archon"
+  ],
+  "healthChecks": [
+    {
+      "type": "port",
+      "port": 3021
+    },
+    {
+      "type": "port",
+      "port": 3022
+    }
+  ],
+  "tags": [
+    "dashboard",
+    "hub",
+    "control-center"
+  ],
+  "status": "active"
+}

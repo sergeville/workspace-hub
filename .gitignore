@@ -1,0 +1,9 @@
+node_modules/
+client/node_modules/
+.env
+config/workspace.manifest.json
+data/registry.cache.json
+client/dist/
+nohup.out
+*.log
+.DS_Store

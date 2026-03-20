@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "workspaceRoot": "~/Documents/Projects",
+  "archon": {
+    "apiBase": "http://127.0.0.1:8181",
+    "required": true
+  },
+  "projects": [
+    {
+      "id": "workflow-panel",
+      "title": "Workflow Panel",
+      "path": "workflow-panel",
+      "kind": "dashboard",
+      "group": "daily",
+      "serviceType": "local-node",
+      "ports": [3019, 3020],
+      "urls": ["http://127.0.0.1:3019"],
+      "start": {
+        "frontend": "npm run dev",
+        "backend": "python3 server.py"
+      },
+      "dependsOn": ["archon"],
+      "healthChecks": [
+        { "type": "port", "port": 3019 },
+        { "type": "port", "port": 3020 }
+      ],
+      "tags": ["dashboard", "daily", "bmad"],
+      "status": "active"
+    }
+  ],
+  "services": [
+    {
+      "id": "archon",
+      "title": "Archon",
+      "path": "Archon",
+      "kind": "service",
+      "serviceType": "docker",
+      "required": true,
+      "ports": [8181, 3737, 8051],
+      "urls": ["http://127.0.0.1:8181", "http://127.0.0.1:3737"],
+      "start": { "default": "docker compose up -d" },
+      "healthChecks": [
+        { "type": "port", "port": 8181 }
+      ],
+      "tags": ["core", "infrastructure"]
+    }
+  ],
+  "launchProfiles": [
+    {
+      "id": "core",
+      "title": "Core Stack",
+      "description": "Archon only",
+      "sequence": ["archon"]
+    },
+    {
+      "id": "daily",
+      "title": "Daily Stack",
+      "description": "Archon + Workflow Panel + AI Dev Dashboard",
+      "sequence": ["archon", "workflow-panel", "ai-dev-dashboard"]
+    }
+  ]
+}
